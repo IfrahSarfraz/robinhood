@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Community members sharing a donation</title>
+  <rect width="800" height="600" rx="32" fill="#F7F6EF"/>
+  <circle cx="650" cy="116" r="52" fill="#E8C9A7"/>
+  <path d="M0 430c110-75 205-96 320-51 93 37 170 38 274-8 83-37 149-35 206-11v240H0z" fill="#E7EDE1"/>
+  <path d="M0 491c106-44 210-41 304-4 107 42 204 32 302-14 69-32 136-32 194-13v140H0z" fill="#B8CBB3"/>
+  <path d="M195 282c0-53 40-94 91-94s91 41 91 94v41H195z" fill="#416B53"/>
+  <circle cx="286" cy="167" r="48" fill="#D9A77D"/>
+  <path d="M237 166c5-43 28-68 63-68 32 0 54 22 58 59-21-9-44-20-62-35-14 19-33 34-59 44" fill="#303A32"/>
+  <path d="M231 323h111l30 166H200z" fill="#78977B"/>
+  <path d="M541 282c0-53 40-94 91-94s91 41 91 94v41H541z" fill="#D5AD69"/>
+  <circle cx="632" cy="167" r="48" fill="#8C5D42"/>
+  <path d="M583 166c5-43 28-68 63-68 32 0 54 22 58 59-21-9-44-20-62-35-14 19-33 34-59 44" fill="#294C39"/>
+  <path d="M577 323h111l30 166H546z" fill="#416B53"/>
+  <path d="M340 340h190v123H340z" fill="#C98F55"/>
+  <path d="M340 340h190v30H340z" fill="#A96D3C"/>
+  <path d="M421 414c-16-13-31-23-31-39 0-19 25-25 39-8 14-17 39-11 39 8 0 16-15 26-31 39l-8 7z" fill="#F7F6EF"/>
+  <path d="M144 501h512" stroke="#416B53" stroke-width="8" stroke-linecap="round" opacity=".3"/>
+</svg>

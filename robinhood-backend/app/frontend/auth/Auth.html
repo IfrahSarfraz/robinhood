@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Registration — Robin Hood</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#416B53',
+        'deep-forest': '#294C39',
+        'sage-green': '#78977B',
+        'soft-sage': '#B8CBB3',
+        'pale-sage': '#E7EDE1',
+        'warm-ivory': '#F7F6EF',
+        'soft-sand': '#EAE8DE',
+        'border': '#D8D6CA',
+        'charcoal': '#303A32',
+        'secondary-text': '#596559',
+        'white': '#FFFFFF',
+        'harvest-gold': '#D5AD69',
+        'soft-peach': '#E8C9A7',
+        'success-bg': '#DDE9DB',
+        'warning-bg': '#F3DFD9',
+        'light-primary': '#416B53',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E7EDE1',
+        'light-on-primary-container': '#294C39',
+        'light-secondary': '#78977B',
+        'light-on-secondary': '#1B1C18',
+        'light-secondary-container': '#EAE8DE',
+        'light-on-secondary-container': '#303A32',
+        'light-tertiary': '#D5AD69',
+        'light-on-tertiary': '#271900',
+        'light-surface': '#F7F6EF',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EAE8DE',
+        'light-surface-container-high': '#E7EDE1',
+        'light-on-surface': '#303A32',
+        'light-on-surface-variant': '#596559',
+        'light-outline': '#D8D6CA',
+        'light-outline-variant': '#B8CBB3',
+        'light-success': '#294C39',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#78591D',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#93000A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'progress-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-warm-ivory text-charcoal font-body antialiased min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Left Panel: Brand & Community Context -->
+  <section class="lg:w-5/12 bg-deep-forest text-white p-8 lg:p-14 flex flex-col justify-between gap-10">
+    <div>
+      <a href="../landing/LandingPage.html" class="inline-flex items-center gap-3">
+        <span class="w-10 h-10 rounded-md bg-white p-1 flex items-center justify-center shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA67qZ-Butzlwcm1rUwXMcaDgdY31JHz0dt8w6luj23diB5OvMhUoQvUaK9cI4VARtio9vTpIroJqfQsq__g8uUw1T75lRwsFxlmR0njmN_Mq_ZXB7QQDNOUmm-CpFRfW0I4i99plduzOWe_to4SbuhPa67pQwKTl0R7fGXaPH0v49EfAxsFBepcnjbQUKCIlUme1tf4zKtbC-UCqYxF2AMI5sfRCGOJH2LjXB9LeT2tw65CO8uK_LGQY" alt="Robin Hood logo" class="w-full h-full object-contain">
+        </span>
+        <div>
+          <span class="font-headline text-title-lg text-white block leading-none">Robin Hood</span>
+          <span class="font-body text-label-md text-pale-sage">Give More. Waste Less.</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="flex flex-col gap-6">
+      <div class="bg-white/10 rounded-xl p-4 border border-soft-sage/20">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSFKkl_HkQX-A5xyyB1bGLYEtXWVLF0bhbR7BnnwDO9qDpiHI9NfaM4FDpaOG8KcQm17hBx_rB9zbPJDLJnTKzOsCOvZBnKNngEdR4xeXvj3RkFJvPcc5Y-SKwRBu4RnZWTsebGheuXyzEHM2_OHsBPSH5whoRHRp7Ute2_e5gWnhIF8xMWy0dvq-Pqf1R00cr0P-rtYGuvTXoe40rGtOPHFnmOPEVRkm9-yduNoR-29TnFgqD" alt="Two community members exchanging a donation box" class="w-full aspect-[4/3] object-cover rounded-lg">
+      </div>
+      <div>
+        <h1 class="font-headline text-headline-lg text-white mb-2 text-balance">Small acts. Meaningful impact.</h1>
+        <p class="font-body text-body-lg text-pale-sage text-pretty">
+          Join donors and verified community organizations turning everyday surplus into timely support.
+        </p>
+      </div>
+    </div>
+
+    <div class="p-4 rounded-lg bg-forest-green/60 border border-soft-sage/30 flex items-center justify-between gap-4">
+      <div>
+        <p class="font-headline text-headline-md text-white tabular-nums">12,480+</p>
+        <p class="font-body text-label-md text-pale-sage">Sample meals redirected across 48 charities</p>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-harvest-gold text-charcoal font-body text-label-md shrink-0">Demo Mode</span>
+    </div>
+  </section>
+
+  <!-- Right Panel: Login & Registration Forms -->
+  <main class="lg:w-7/12 p-6 sm:p-10 lg:p-16 flex items-center justify-center">
+    <div class="w-full max-w-lg bg-white rounded-xl border border-border p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+      <!-- Mode Tabs -->
+      <div class="grid grid-cols-2 p-1 rounded-md bg-warm-ivory border border-border" role="tablist">
+        <button id="tabLogin" type="button" role="tab" aria-selected="true" class="min-h-[44px] rounded font-body text-label-lg bg-white text-charcoal shadow-sm transition-colors">
+          Login
+        </button>
+        <button id="tabRegister" type="button" role="tab" aria-selected="false" class="min-h-[44px] rounded font-body text-label-lg text-secondary-text hover:text-charcoal transition-colors">
+          Create Account
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="flex flex-col gap-4">
+        <div>
+          <h2 class="font-headline text-headline-md text-charcoal">Welcome back</h2>
+          <p class="font-body text-body-md text-secondary-text">Sign in to manage your donations or incoming charity requests.</p>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-charcoal">Email address</span>
+          <input type="email" required value="amina.tariq@example.com" class="min-h-[44px] px-3.5 rounded border-border bg-white text-body-md text-charcoal focus:border-forest-green focus:ring-forest-green/20">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-charcoal">Password</span>
+          <input type="password" required value="••••••••••••" class="min-h-[44px] px-3.5 rounded border-border bg-white text-body-md text-charcoal focus:border-forest-green focus:ring-forest-green/20">
+        </label>
+
+        <div class="flex items-center justify-between gap-4">
+          <label class="inline-flex items-center gap-2 text-body-md text-charcoal cursor-pointer">
+            <input type="checkbox" checked class="rounded border-border text-forest-green focus:ring-forest-green">
+            <span>Remember me</span>
+          </label>
+          <a href="#forgot" class="font-body text-label-lg text-forest-green hover:text-deep-forest">Forgot password?</a>
+        </div>
+
+        <div class="pt-2 flex flex-col gap-3">
+          <button type="submit" class="w-full min-h-[48px] px-5 py-3 rounded bg-forest-green text-white font-body text-label-lg hover:bg-deep-forest inline-flex items-center justify-center gap-2 transition-colors">
+            Sign in
+          </button>
+          <a href="../donor-dashboard/DonorDashboard.html" class="w-full min-h-[48px] px-5 py-3 rounded bg-forest-green text-white font-body text-label-lg hover:bg-deep-forest inline-flex items-center justify-center gap-2 transition-colors">
+            <span>Login as Demo Donor</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="../charity-dashboard/CharityDashboard.html" class="w-full min-h-[48px] px-5 py-3 rounded bg-white text-charcoal border border-border font-body text-label-lg hover:bg-pale-sage inline-flex items-center justify-center gap-2 transition-colors">
+            <i data-lucide="building-2" class="w-4 h-4 text-forest-green" aria-hidden="true"></i>
+            <span>Login as Demo Charity</span>
+          </a>
+        </div>
+      </form>
+
+      <!-- REGISTRATION FORM -->
+      <form id="registerForm" class="hidden flex flex-col gap-4">
+        <div>
+          <h2 class="font-headline text-headline-md text-charcoal">Join Robin Hood</h2>
+          <p class="font-body text-body-md text-secondary-text">Choose how you would like to participate in the community.</p>
+        </div>
+
+        <!-- Account Type Toggle -->
+        <div class="grid grid-cols-2 gap-3">
+          <button id="typeDonor" type="button" class="p-3.5 rounded-md border-2 border-forest-green bg-pale-sage/60 text-left flex flex-col gap-1">
+            <span class="font-body text-title-md text-deep-forest flex items-center gap-2">
+              <i data-lucide="hand-heart" class="w-4 h-4" aria-hidden="true"></i>
+              Donor
+            </span>
+            <span class="font-body text-label-md text-secondary-text">Share surplus food &amp; items</span>
+          </button>
+          <button id="typeCharity" type="button" class="p-3.5 rounded-md border border-border bg-white text-left flex flex-col gap-1 hover:border-sage-green">
+            <span class="font-body text-title-md text-charcoal flex items-center gap-2">
+              <i data-lucide="building-2" class="w-4 h-4 text-forest-green" aria-hidden="true"></i>
+              Charity
+            </span>
+            <span class="font-body text-label-md text-secondary-text">Receive matched donations</span>
+          </button>
+        </div>
+
+        <!-- Common Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-charcoal">Full name</span>
+            <input type="text" placeholder="Amina Tariq" class="min-h-[44px] px-3.5 rounded border-border text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-charcoal">Email</span>
+            <input type="email" placeholder="you@example.com" class="min-h-[44px] px-3.5 rounded border-border text-body-md">
+          </label>
+        </div>
+
+        <!-- Charity-Specific Fields (Hidden by default) -->
+        <div id="charityFields" class="hidden flex flex-col gap-3 pt-2 border-t border-border">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-charcoal">Organization name</span>
+              <input type="text" placeholder="Community Care Centre" class="min-h-[44px] px-3.5 rounded border-border text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-charcoal">Phone</span>
+              <input type="tel" placeholder="+92 300 555 0199" class="min-h-[44px] px-3.5 rounded border-border text-body-md">
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-charcoal">Address</span>
+            <input type="text" placeholder="Street 12, G-6/3, Islamabad" class="min-h-[44px] px-3.5 rounded border-border text-body-md">
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-charcoal">Operating hours</span>
+              <input type="text" placeholder="08:00 AM – 11:30 PM" class="min-h-[44px] px-3.5 rounded border-border text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-charcoal">Daily capacity (servings)</span>
+              <input type="number" placeholder="120" class="min-h-[44px] px-3.5 rounded border-border text-body-md tabular-nums">
+            </label>
+          </div>
+          <div class="p-3 rounded-md bg-warning-bg border border-soft-peach text-body-md text-charcoal">
+            Newly registered charities enter a <strong>Verification Pending</strong> review before receiving live matches.
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-charcoal">Password</span>
+            <input type="password" placeholder="Create password" class="min-h-[44px] px-3.5 rounded border-border text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-charcoal">Confirm password</span>
+            <input type="password" placeholder="Repeat password" class="min-h-[44px] px-3.5 rounded border-border text-body-md">
+          </label>
+        </div>
+
+        <button id="submitRegBtn" type="button" class="w-full min-h-[48px] px-5 py-3 rounded bg-forest-green text-white font-body text-label-lg hover:bg-deep-forest inline-flex items-center justify-center gap-2 transition-colors">
+          <span>Create Account</span>
+          <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+
+        <div id="pendingBanner" class="hidden p-4 rounded-md bg-pale-sage border border-soft-sage text-deep-forest font-body text-body-md">
+          Registration submitted! Your charity profile is currently <strong>Verification Pending</strong>.
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const typeDonor = document.getElementById('typeDonor');
+      const typeCharity = document.getElementById('typeCharity');
+      const charityFields = document.getElementById('charityFields');
+      const submitRegBtn = document.getElementById('submitRegBtn');
+      const pendingBanner = document.getElementById('pendingBanner');
+
+      tabLogin.addEventListener('click', () => {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        tabLogin.classList.add('bg-white', 'text-charcoal', 'shadow-sm');
+        tabRegister.classList.remove('bg-white', 'text-charcoal', 'shadow-sm');
+      });
+
+      tabRegister.addEventListener('click', () => {
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        tabRegister.classList.add('bg-white', 'text-charcoal', 'shadow-sm');
+        tabLogin.classList.remove('bg-white', 'text-charcoal', 'shadow-sm');
+      });
+
+      let isCharity = false;
+      typeDonor.addEventListener('click', () => {
+        isCharity = false;
+        charityFields.classList.add('hidden');
+        typeDonor.classList.add('border-2', 'border-forest-green', 'bg-pale-sage/60');
+        typeCharity.classList.remove('border-2', 'border-forest-green', 'bg-pale-sage/60');
+        typeCharity.classList.add('border', 'border-border', 'bg-white');
+      });
+
+      typeCharity.addEventListener('click', () => {
+        isCharity = true;
+        charityFields.classList.remove('hidden');
+        typeCharity.classList.add('border-2', 'border-forest-green', 'bg-pale-sage/60');
+        typeDonor.classList.remove('border-2', 'border-forest-green', 'bg-pale-sage/60');
+        typeDonor.classList.add('border', 'border-border', 'bg-white');
+      });
+
+      submitRegBtn.addEventListener('click', () => {
+        if (isCharity) {
+          pendingBanner.classList.remove('hidden');
+        } else {
+          window.location.href = '../donor-dashboard/DonorDashboard.html';
+        }
+      });
+    });
+  </script>
+
+
+  <script src="/static/js/app.js"></script>
+</body></html>

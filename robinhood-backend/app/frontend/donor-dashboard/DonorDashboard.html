@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Dashboard — Robin Hood</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#416B53',
+        'deep-forest': '#294C39',
+        'sage-green': '#78977B',
+        'soft-sage': '#B8CBB3',
+        'pale-sage': '#E7EDE1',
+        'warm-ivory': '#F7F6EF',
+        'soft-sand': '#EAE8DE',
+        'border': '#D8D6CA',
+        'charcoal': '#303A32',
+        'secondary-text': '#596559',
+        'white': '#FFFFFF',
+        'harvest-gold': '#D5AD69',
+        'soft-peach': '#E8C9A7',
+        'success-bg': '#DDE9DB',
+        'warning-bg': '#F3DFD9',
+        'light-primary': '#416B53',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E7EDE1',
+        'light-on-primary-container': '#294C39',
+        'light-secondary': '#78977B',
+        'light-on-secondary': '#1B1C18',
+        'light-secondary-container': '#EAE8DE',
+        'light-on-secondary-container': '#303A32',
+        'light-tertiary': '#D5AD69',
+        'light-on-tertiary': '#271900',
+        'light-surface': '#F7F6EF',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EAE8DE',
+        'light-surface-container-high': '#E7EDE1',
+        'light-on-surface': '#303A32',
+        'light-on-surface-variant': '#596559',
+        'light-outline': '#D8D6CA',
+        'light-outline-variant': '#B8CBB3',
+        'light-success': '#294C39',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#78591D',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#93000A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'progress-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-warm-ivory text-charcoal font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Desktop Sidebar (250px) — Exact Shell Parity -->
+  <aside class="hidden lg:flex lg:flex-col w-[250px] shrink-0 min-h-[1024px] bg-white border-r border-border justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-[76px] px-6 border-b border-border flex items-center gap-3">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-md bg-white border border-border p-1 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA67qZ-Butzlwcm1rUwXMcaDgdY31JHz0dt8w6luj23diB5OvMhUoQvUaK9cI4VARtio9vTpIroJqfQsq__g8uUw1T75lRwsFxlmR0njmN_Mq_ZXB7QQDNOUmm-CpFRfW0I4i99plduzOWe_to4SbuhPa67pQwKTl0R7fGXaPH0v49EfAxsFBepcnjbQUKCIlUme1tf4zKtbC-UCqYxF2AMI5sfRCGOJH2LjXB9LeT2tw65CO8uK_LGQY" alt="Robin Hood logo" class="w-full h-full object-contain">
+          </span>
+          <span class="font-headline text-title-lg text-charcoal">Robin Hood</span>
+        </a>
+      </div>
+
+      <nav aria-label="Donor navigation" class="p-4 flex flex-col gap-1">
+        <a href="../donor-dashboard/DonorDashboard.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-pale-sage text-deep-forest font-medium text-body-md">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 text-forest-green" aria-hidden="true"></i>
+          <span>Overview</span>
+        </a>
+        <a href="../create-donation/CreateDonation.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-body-md text-secondary-text hover:bg-soft-sand hover:text-charcoal transition-colors">
+          <i data-lucide="package-plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Make a Donation</span>
+        </a>
+        <a href="../matching-results/MatchingResults.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-body-md text-secondary-text hover:bg-soft-sand hover:text-charcoal transition-colors">
+          <i data-lucide="map-pinned" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Match Results</span>
+        </a>
+        <a href="../donor-donations/DonorDonations.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-body-md text-secondary-text hover:bg-soft-sand hover:text-charcoal transition-colors">
+          <i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i>
+          <span>My Donations</span>
+        </a>
+        <a href="../impact/CommunityImpact.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-body-md text-secondary-text hover:bg-soft-sand hover:text-charcoal transition-colors">
+          <i data-lucide="chart-no-axes-combined" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Community Impact</span>
+        </a>
+        <a href="#profile" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-body-md text-secondary-text hover:bg-soft-sand hover:text-charcoal transition-colors">
+          <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+          <span>My Profile</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-border">
+      <div class="p-3.5 rounded-md bg-pale-sage border border-soft-sage flex flex-col gap-1">
+        <span class="font-body text-label-md text-deep-forest font-semibold">Donor Portal</span>
+        <span class="font-body text-label-md text-secondary-text">Demo Mode • Islamabad</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Bar (76px) -->
+    <header class="h-[76px] bg-white border-b border-border px-6 lg:px-10 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-body text-label-md text-secondary-text">Donor</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-sage-green" aria-hidden="true"></i>
+        <span class="font-body text-title-md text-charcoal">Overview</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" aria-label="Notifications" class="w-11 h-11 rounded border border-border bg-white text-charcoal hover:bg-pale-sage inline-flex items-center justify-center">
+          <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <div class="flex items-center gap-2.5 pl-2">
+          <span id="donorAvatar" class="w-9 h-9 rounded-full bg-forest-green text-white font-body text-label-md inline-flex items-center justify-center">AT</span>
+          <div class="hidden sm:flex flex-col">
+            <span id="donorHeaderName" class="font-body text-label-lg text-charcoal leading-tight">Amina Tariq</span>
+            <span class="font-body text-label-md text-secondary-text leading-tight">Verified Donor</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <nav aria-label="Donor navigation" class="flex gap-2 overflow-x-auto border-b border-border bg-white px-4 py-2 lg:hidden">
+      <a href="../donor-dashboard/DonorDashboard.html" aria-current="page" class="shrink-0 rounded bg-pale-sage px-3 py-2 text-label-md text-deep-forest">Overview</a>
+      <a href="../donor-donations/DonorDonations.html" class="shrink-0 rounded px-3 py-2 text-label-md text-secondary-text">My Donations</a>
+      <a href="../impact/CommunityImpact.html" class="shrink-0 rounded px-3 py-2 text-label-md text-secondary-text">Community Impact</a>
+      <a href="#profile" class="shrink-0 rounded px-3 py-2 text-label-md text-secondary-text">My Profile</a>
+    </nav>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-6 lg:px-10 py-8 flex flex-col gap-8">
+      <!-- Welcome Header -->
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-charcoal mb-1">Welcome back!</h1>
+        <p class="font-body text-body-lg text-secondary-text">Every little contribution counts.</p>
+      </div>
+
+      <!-- Hero Action Card -->
+      <section class="bg-deep-forest text-white rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-2">
+          <h2 class="font-headline text-headline-md text-white">Have something extra?</h2>
+          <p class="font-body text-body-lg text-pale-sage">Let&#39;s find someone who needs it.</p>
+        </div>
+        <a href="../create-donation/CreateDonation.html" class="shrink-0 min-h-[48px] px-6 py-3 rounded bg-harvest-gold text-charcoal font-body text-label-lg hover:bg-soft-peach inline-flex items-center gap-2 transition-colors">
+          <i data-lucide="package-plus" class="w-5 h-5" aria-hidden="true"></i>
+          <span>+ Make a Donation</span>
+        </a>
+      </section>
+
+      <!-- Statistics Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="bg-white rounded-lg border border-border p-5 flex flex-col gap-2">
+          <span class="font-body text-label-md text-secondary-text">Total Donations</span>
+          <p class="font-headline text-headline-lg text-charcoal tabular-nums">14</p>
+          <span class="font-body text-label-md text-forest-green">Sample donor history</span>
+        </article>
+        <article class="bg-white rounded-lg border border-border p-5 flex flex-col gap-2">
+          <span class="font-body text-label-md text-secondary-text">Successful Matches</span>
+          <p class="font-headline text-headline-lg text-charcoal tabular-nums">13</p>
+          <span class="font-body text-label-md text-secondary-text">93% completion rate</span>
+        </article>
+        <article class="bg-white rounded-lg border border-border p-5 flex flex-col gap-2">
+          <span class="font-body text-label-md text-secondary-text">Items Redistributed</span>
+          <p class="font-headline text-headline-lg text-forest-green tabular-nums">185</p>
+          <span class="font-body text-label-md text-secondary-text">Meals, books &amp; clothes</span>
+        </article>
+        <article class="bg-white rounded-lg border border-border p-5 flex flex-col gap-2">
+          <span class="font-body text-label-md text-secondary-text">Organizations Reached</span>
+          <p class="font-headline text-headline-lg text-charcoal tabular-nums">6</p>
+          <span class="font-body text-label-md text-secondary-text">Verified Islamabad partners</span>
+        </article>
+      </section>
+
+      <!-- Active & Recent Donations -->
+      <section class="flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-charcoal">Active &amp; Recent Donations</h2>
+          <a href="../donor-donations/DonorDonations.html" class="font-body text-label-lg text-forest-green hover:text-deep-forest">View all donations</a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <article class="bg-white rounded-lg border border-border p-6 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC738h2RD-0r17TJ28QMBIExu2z-Y9dzLTXtCYNBjdyB687TG6JQvt60yu0ZQzrTrAM32uL2I6IZIOX9yCdEdTyk5pKE-tXHT_TpFSPeXOODteNx7gbdyjsiXh9SDja4NS99GPwDlt4mILUeo93KbFkiOuFw0nQ4M77K7gXD_MCJOZX0SL1lSfkUz_M7zPGVlmJ9V5uz7_KEJ7ZuyEhjR9zD5Pc-v5ytinNAephTvKnWJh2Dv3RBtUYdvQ" alt="Freshly cooked biryani" class="w-16 h-14 rounded object-cover shrink-0">
+                <div>
+                  <h3 class="font-body text-title-lg text-charcoal">40 servings of cooked biryani</h3>
+                  <p class="font-body text-body-md text-secondary-text">Matched with Community Care Centre</p>
+                </div>
+              </div>
+              <span class="shrink-0 px-3 py-1 rounded-full bg-warning-bg text-charcoal font-body text-label-md">Awaiting acceptance</span>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-border">
+              <span class="font-body text-label-md text-secondary-text">Pickup before 11:00 PM Today</span>
+              <a href="../donor-donations/DonorDonations.html" class="font-body text-label-lg text-forest-green hover:text-deep-forest inline-flex items-center gap-1">
+                Track status <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-lg border border-border p-6 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-16 h-14 rounded bg-pale-sage text-forest-green inline-flex items-center justify-center shrink-0">
+                  <i data-lucide="book-open" class="w-6 h-6" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h3 class="font-body text-title-lg text-charcoal">25 secondary school textbooks</h3>
+                  <p class="font-body text-body-md text-secondary-text">Collected by Taleem Learning Centre</p>
+                </div>
+              </div>
+              <span class="shrink-0 px-3 py-1 rounded-full bg-success-bg text-deep-forest font-body text-label-md">Collected</span>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-border">
+              <span class="font-body text-label-md text-secondary-text">Completed 3 days ago</span>
+              <a href="../create-donation/CreateDonation.html" class="font-body text-label-lg text-forest-green hover:text-deep-forest inline-flex items-center gap-1">
+                Donate again <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="profile" class="scroll-mt-8 rounded-lg border border-border bg-white p-6">
+        <div class="mb-5">
+          <h2 class="font-headline text-headline-md text-charcoal">My Profile</h2>
+          <p class="mt-1 text-body-md text-secondary-text">Update your contact details and default donation location.</p>
+        </div>
+        <form id="donorProfileForm" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-charcoal">Full name</span>
+            <input name="name" required maxlength="120" autocomplete="name" class="min-h-[44px] rounded border border-border px-3.5 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-charcoal">Email address (read only)</span>
+            <input name="email" type="email" readonly class="min-h-[44px] rounded border border-border bg-warm-ivory px-3.5 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-charcoal">Phone number</span>
+            <input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="Leave blank to keep your current number" class="min-h-[44px] rounded border border-border px-3.5 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-charcoal">City</span>
+            <input name="city" maxlength="80" autocomplete="address-level2" class="min-h-[44px] rounded border border-border px-3.5 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-charcoal">Default pickup latitude</span>
+            <input name="lat" type="number" min="-90" max="90" step="any" inputmode="decimal" class="min-h-[44px] rounded border border-border px-3.5 text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-charcoal">Default pickup longitude</span>
+            <input name="lng" type="number" min="-180" max="180" step="any" inputmode="decimal" class="min-h-[44px] rounded border border-border px-3.5 text-body-md">
+          </label>
+          <p class="md:col-span-2 text-label-md text-secondary-text">Your existing phone is masked for privacy. Leave it blank to keep it. Clear both coordinates only if you want to remove your default pickup location.</p>
+          <button type="submit" class="min-h-[44px] justify-self-start rounded bg-forest-green px-5 py-2.5 text-label-lg text-white hover:bg-deep-forest">Save profile</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+
+
+  <script src="/static/js/app.js"></script>
+</body></html>

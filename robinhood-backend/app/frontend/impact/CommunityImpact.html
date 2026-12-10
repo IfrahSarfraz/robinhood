@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Impact — Robin Hood</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#416B53',
+        'deep-forest': '#294C39',
+        'sage-green': '#78977B',
+        'soft-sage': '#B8CBB3',
+        'pale-sage': '#E7EDE1',
+        'warm-ivory': '#F7F6EF',
+        'soft-sand': '#EAE8DE',
+        'border': '#D8D6CA',
+        'charcoal': '#303A32',
+        'secondary-text': '#596559',
+        'white': '#FFFFFF',
+        'harvest-gold': '#D5AD69',
+        'soft-peach': '#E8C9A7',
+        'success-bg': '#DDE9DB',
+        'warning-bg': '#F3DFD9',
+        'light-primary': '#416B53',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E7EDE1',
+        'light-on-primary-container': '#294C39',
+        'light-secondary': '#78977B',
+        'light-on-secondary': '#1B1C18',
+        'light-secondary-container': '#EAE8DE',
+        'light-on-secondary-container': '#303A32',
+        'light-tertiary': '#D5AD69',
+        'light-on-tertiary': '#271900',
+        'light-surface': '#F7F6EF',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EAE8DE',
+        'light-surface-container-high': '#E7EDE1',
+        'light-on-surface': '#303A32',
+        'light-on-surface-variant': '#596559',
+        'light-outline': '#D8D6CA',
+        'light-outline-variant': '#B8CBB3',
+        'light-success': '#294C39',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#78591D',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#93000A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'progress-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-warm-ivory text-charcoal font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Navigation Bar — Parity with LandingPage -->
+  <header class="sticky top-0 z-30 bg-warm-ivory border-b border-border">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10 h-[76px] flex items-center justify-between gap-6">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-md bg-white border border-border p-1 flex items-center justify-center shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA67qZ-Butzlwcm1rUwXMcaDgdY31JHz0dt8w6luj23diB5OvMhUoQvUaK9cI4VARtio9vTpIroJqfQsq__g8uUw1T75lRwsFxlmR0njmN_Mq_ZXB7QQDNOUmm-CpFRfW0I4i99plduzOWe_to4SbuhPa67pQwKTl0R7fGXaPH0v49EfAxsFBepcnjbQUKCIlUme1tf4zKtbC-UCqYxF2AMI5sfRCGOJH2LjXB9LeT2tw65CO8uK_LGQY" alt="Robin Hood logo" class="w-full h-full object-contain">
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-charcoal leading-none">Robin Hood</span>
+          <span class="hidden sm:block font-body text-label-md text-secondary-text">Give More. Waste Less.</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+        <a href="../landing/LandingPage.html#how-it-works" class="font-body text-label-lg text-charcoal hover:text-forest-green">How it works</a>
+        <a href="../landing/LandingPage.html#problem" class="font-body text-label-lg text-charcoal hover:text-forest-green">About</a>
+        <a href="../impact/CommunityImpact.html" aria-current="page" class="font-body text-label-lg text-forest-green font-semibold">Our impact</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../auth/Auth.html" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded font-body text-label-lg text-charcoal hover:bg-soft-sand">Login</a>
+        <a href="../create-donation/CreateDonation.html" class="inline-flex items-center justify-center gap-2 shrink-0 min-h-[44px] px-4 sm:px-5 py-2.5 rounded bg-forest-green text-white font-body text-label-lg hover:bg-deep-forest">
+          <span>Give Something</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-6 lg:px-10 py-12 lg:py-16 flex flex-col gap-12">
+    <!-- Hero Impact Statement -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 flex flex-col gap-4">
+        <span class="self-start px-3 py-1 rounded-full bg-pale-sage border border-soft-sage text-deep-forest font-body text-label-md">
+          Sample / Demo Impact Data
+        </span>
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-charcoal text-balance">
+          Small contributions. A bigger collective impact.
+        </h1>
+        <p class="font-body text-body-lg text-secondary-text text-pretty max-w-prose">
+          Every matched meal, book, and winter coat keeps usable resources in circulation and supports verified local organizations.
+        </p>
+      </div>
+      <div class="lg:col-span-6">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDky3QWYrlMtar7VgWkKuyrwQsTGObR7YsWQyqghsE6m-x1udRol2yWXydxCYR_RW8EbVodURmVmQY3TPAuGsl8K7-M8G4I-XhABF7BCLUJSKIzUbhz1klzRV9tpuMtRXhVi7LhW0K0MDtB8rvrojgmcImGAdU20Cm0T-vRIS9JawDo8L1nwJytrkdkCbhCPpzGOleDpKat2cz6ESzXgrl9hkulX8gRK_1a12YRENkvYGjno1Kdal_Scw" alt="Community volunteers sorting books, clothes, and food baskets" class="w-full rounded-xl border border-border object-cover aspect-video bg-pale-sage">
+      </div>
+    </section>
+
+    <!-- 5 Impact Metrics -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <article class="bg-white rounded-lg border border-border p-6 flex flex-col gap-2">
+        <span class="font-body text-label-md text-secondary-text">Completed donations</span>
+        <p class="font-headline text-headline-lg text-forest-green tabular-nums">12,480</p>
+      </article>
+      <article class="bg-white rounded-lg border border-border p-6 flex flex-col gap-2">
+        <span class="font-body text-label-md text-secondary-text">Items redistributed</span>
+        <p class="font-headline text-headline-lg text-charcoal tabular-nums">4,890</p>
+      </article>
+      <article class="bg-white rounded-lg border border-border p-6 flex flex-col gap-2">
+        <span class="font-body text-label-md text-secondary-text">Communities reached</span>
+        <p class="font-headline text-headline-lg text-charcoal tabular-nums">3,420</p>
+      </article>
+      <article class="bg-white rounded-lg border border-border p-6 flex flex-col gap-2">
+        <span class="font-body text-label-md text-secondary-text">Verified organizations</span>
+        <p class="font-headline text-headline-lg text-forest-green tabular-nums">48</p>
+      </article>
+    </section>
+
+    <!-- Recent Completed Activity -->
+    <section class="bg-white rounded-xl border border-border p-6 sm:p-8 flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border">
+        <div>
+          <h2 class="font-headline text-headline-md text-charcoal">Recent Completed Donations</h2>
+          <p class="font-body text-body-md text-secondary-text">Sample activity log from verified community matches</p>
+        </div>
+        <a href="../create-donation/CreateDonation.html" class="font-body text-label-lg text-forest-green hover:text-deep-forest inline-flex items-center gap-1">
+          Start a donation <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="p-4 rounded-lg bg-warm-ivory border border-border flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-md bg-pale-sage text-forest-green inline-flex items-center justify-center shrink-0">
+              <i data-lucide="utensils" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <p class="font-body text-body-lg text-charcoal">40 meal servings found a home in Islamabad.</p>
+          </div>
+          <span class="font-body text-label-md text-secondary-text shrink-0">Sample • Today</span>
+        </div>
+
+        <div class="p-4 rounded-lg bg-warm-ivory border border-border flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-md bg-pale-sage text-forest-green inline-flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <p class="font-body text-body-lg text-charcoal">25 books were donated to a community learning centre.</p>
+          </div>
+          <span class="font-body text-label-md text-secondary-text shrink-0">Sample • Yesterday</span>
+        </div>
+
+        <div class="p-4 rounded-lg bg-warm-ivory border border-border flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-md bg-pale-sage text-forest-green inline-flex items-center justify-center shrink-0">
+              <i data-lucide="shirt" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <p class="font-body text-body-lg text-charcoal">12 clothing items reached a local shelter.</p>
+          </div>
+          <span class="font-body text-label-md text-secondary-text shrink-0">Sample • 3 days ago</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-border py-10">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-body-md text-secondary-text">
+      <span>Robin Hood — Give More. Waste Less.</span>
+      <span>Sample hackathon demonstration data</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+
+
+  <script src="/static/js/app.js"></script>
+</body></html>

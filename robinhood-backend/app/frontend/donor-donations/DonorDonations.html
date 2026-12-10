@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Donations — Robin Hood</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "forest-green": "#416B53",
+            "deep-forest": "#294C39",
+            "pale-sage": "#E7EDE1",
+            "warm-ivory": "#F7F6EF",
+            "soft-sand": "#EAE8DE",
+            "border": "#D8D6CA",
+            "charcoal": "#303A32",
+            "secondary-text": "#596559",
+            "success-bg": "#DDE9DB",
+            "warning-bg": "#F3DFD9",
+          },
+          fontFamily: { body: ['"DM Sans"', "sans-serif"], headline: ['"DM Serif Display"', "serif"] },
+          fontSize: {
+            "headline-lg": ["32px", { lineHeight: "40px" }],
+            "headline-md": ["24px", { lineHeight: "32px" }],
+            "title-lg": ["18px", { lineHeight: "26px", fontWeight: "600" }],
+            "body-lg": ["16px", { lineHeight: "24px" }],
+            "body-md": ["14px", { lineHeight: "20px" }],
+            "label-lg": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+            "label-md": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-warm-ivory font-body text-charcoal">
+  <header class="border-b border-border bg-white">
+    <div class="mx-auto flex min-h-[76px] max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3">
+      <a href="../donor-dashboard/DonorDashboard.html" class="font-headline text-headline-md text-deep-forest">Robin Hood</a>
+      <nav aria-label="Donor navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-label-lg">
+        <a href="../donor-dashboard/DonorDashboard.html" class="text-secondary-text hover:text-deep-forest">Overview</a>
+        <a href="../donor-donations/DonorDonations.html" aria-current="page" class="font-semibold text-deep-forest">My Donations</a>
+        <a href="../impact/CommunityImpact.html" class="text-secondary-text hover:text-deep-forest">Community Impact</a>
+        <a href="../donor-dashboard/DonorDashboard.html#profile" class="text-secondary-text hover:text-deep-forest">My Profile</a>
+        <a href="../create-donation/CreateDonation.html" class="rounded bg-forest-green px-4 py-2 text-white hover:bg-deep-forest">Make a Donation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-10">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-label-md font-semibold uppercase tracking-wide text-forest-green">Donor portal</p>
+        <h1 class="mt-1 font-headline text-headline-lg">My Donations</h1>
+        <p class="mt-2 text-body-lg text-secondary-text">See each donation and follow its status through pickup.</p>
+      </div>
+      <p id="donationCount" class="text-body-md text-secondary-text" aria-live="polite"></p>
+    </div>
+
+    <nav id="donationFilters" aria-label="Filter donations" class="flex flex-wrap gap-2">
+      <button type="button" data-filter="all" aria-pressed="true" class="rounded-full border border-forest-green bg-forest-green px-4 py-2 text-label-lg text-white">All donations</button>
+      <button type="button" data-filter="active" aria-pressed="false" class="rounded-full border border-border bg-white px-4 py-2 text-label-lg text-secondary-text">In progress</button>
+      <button type="button" data-filter="collected" aria-pressed="false" class="rounded-full border border-border bg-white px-4 py-2 text-label-lg text-secondary-text">Collected</button>
+      <button type="button" data-filter="closed" aria-pressed="false" class="rounded-full border border-border bg-white px-4 py-2 text-label-lg text-secondary-text">Closed</button>
+    </nav>
+
+    <section id="donationsList" aria-live="polite" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <p class="rounded-lg border border-border bg-white p-6 text-body-md text-secondary-text">Loading your donations…</p>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

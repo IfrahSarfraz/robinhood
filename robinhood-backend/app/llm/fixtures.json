@@ -1,0 +1,57 @@
+{
+  "_comment": "Offline demo fixtures: keyword tables used by MockProvider and by the rule-based fallback parser. Extend freely.",
+  "intents": {
+    "blood": ["blood", "khoon", "khun", "خون", "platelet", "plasma"],
+    "zakat": ["zakat", "zakaat", "zakah", "زکوٰۃ", "زکات", "زکوة"],
+    "fitrana": ["fitrana", "fitra", "fitrah", "فطرانہ", "فطرہ"],
+    "sadqa": ["sadqa", "sadqah", "sadaqah", "sadaqa", "صدقہ", "صدقة"],
+    "qurbani": ["qurbani", "qurbaani", "udhiya", "قربانی"],
+    "ration": ["ration", "راشن", "grocery pack", "atta daal"],
+    "food": ["food", "khana", "khaana", "کھانا", "biryani", "pulao", "chawal", "rice", "roti", "naan", "daal", "dal ", "salan", "curry", "meal", "meals", "cooked", "karahi", "haleem", "nihari", "juice", "biscuit", "biscuits", "snack"],
+    "clothes": ["clothes", "clothing", "kapray", "kapre", "kapde", "کپڑے", "jacket", "sweater", "coat", "shirt", "shalwar", "kameez", "shawl", "jeans", "hoodie"],
+    "books": ["book", "books", "kitab", "kitabain", "کتاب", "کتابیں", "stationery", "notebook", "copies", "copy ", "pencil", "textbook"],
+    "essentials": ["blanket", "razai", "rizai", "essentials", "utensils", "bartan", "mattress", "gaddah", "furniture", "bedding", "shoes", "joote"]
+  },
+  "intent_priority": ["blood", "zakat", "fitrana", "sadqa", "qurbani", "ration", "food", "clothes", "books", "essentials"],
+  "roman_urdu_markers": ["hai", "hain", "kapray", "kapre", "khana", "chahiye", "mere", "mera", "meri", "ke", "ki", "ko", "aur", "abhi", "kal", "aaj", "karna", "karni", "dena", "dene", "wala", "wali", "ghar", "bacha", "bachi", "ghantay", "ghante", "pehle", "zaroorat", "madad", "khoon", "chahye", "mein", "main", "hum", "aap", "tum"],
+  "urgent_words": ["urgent", "asap", "emergency", "jaldi", "fori", "فوری", "ایمرجنسی", "immediately", "right now"],
+  "critical_words": ["critical", "life threatening", "dying", "surgery tonight", "operation today", "ventilator"],
+  "cities": ["Islamabad", "Rawalpindi", "Taxila", "Lahore", "Karachi", "Peshawar", "Quetta", "Faisalabad", "Multan", "Hyderabad", "Sialkot", "Gujranwala", "Wah Cantt", "اسلام آباد", "راولپنڈی", "لاہور", "کراچی", "ٹیکسلا"],
+  "city_aliases": {"اسلام آباد": "Islamabad", "راولپنڈی": "Rawalpindi", "لاہور": "Lahore", "کراچی": "Karachi", "ٹیکسلا": "Taxila", "Wah Cantt": "Wah Cantt"},
+  "hospital_suffixes": ["Hospital", "Medical Centre", "Medical Center", "Medical Complex", "Clinic", "Institute", "Blood Bank", "Bloodbank"],
+  "cooked_words": ["cooked", "biryani", "pulao", "curry", "salan", "karahi", "haleem", "nihari", "roti", "naan", "daal", "dal ", "pakka", "پکا", "chawal", "rice", "meal", "meals", "khana", "کھانا"],
+  "packaged_words": ["packet", "packets", "packaged", "sealed", "unopened", "biscuit", "biscuits", "juice", "canned", "tin ", "tins", "snack", "snacks", "bottle", "bottles"],
+  "leftover_words": ["leftover", "left over", "left-over", "bacha hua", "bachi hui", "jhoota", "joota", "baasi", "basi", "stale", "half eaten", "half-eaten", "plate se"],
+  "risk_words": {
+    "dairy_or_cream": ["cream", "custard", "raita", "milk", "dahi", "yogurt", "yoghurt", "kheer", "doodh", "mayonnaise", "mayo"],
+    "meat_or_fish": ["chicken", "mutton", "beef", "gosht", "meat", "qeema", "keema", "kebab", "tikka"],
+    "seafood": ["fish", "machli", "prawn", "shrimp", "seafood"],
+    "egg": ["egg", "eggs", "anda", "ande", "انڈ"]
+  },
+  "refrigerated_words": ["fridge", "refrigerat", "فریج", "cold storage", "chilled"],
+  "room_temp_words": ["room temp", "room temperature", "counter", "outside", "bahar rakha", "open air"],
+  "hot_held_words": ["hot-held", "kept hot", "hot box", "hotbox", "garam rakha"],
+  "sealed_words": ["sealed", "unopened", "band", "intact"],
+  "condition_words": {
+    "new": ["brand new", "new", "naye", "naya", "unused", "tags"],
+    "good": ["good condition", "acchi", "achi", "excellent", "gently used", "clean", "washed"],
+    "worn": ["worn", "torn", "phate", "damaged", "tattered", "ripped", "stained"]
+  },
+  "season_words": {
+    "winter": ["winter", "sardi", "sardiyon", "sweater", "jacket", "coat", "blanket", "razai", "rizai", "garam", "shawl", "hoodie", "woolen", "woollen", "سردی"],
+    "summer": ["summer", "garmi", "lawn", "cotton", "light clothes", "گرمی"]
+  },
+  "quantity_units": {
+    "kg": "kg", "kgs": "kg", "kilo": "kg", "kilos": "kg", "kilogram": "kg", "kilograms": "kg",
+    "plate": "plates", "plates": "plates", "portion": "portions", "portions": "portions",
+    "packet": "packets", "packets": "packets", "pack": "packs", "packs": "packs",
+    "piece": "pieces", "pieces": "pieces", "pcs": "pieces", "pc": "pieces",
+    "bag": "bags", "bags": "bags", "box": "boxes", "boxes": "boxes",
+    "meal": "meals", "meals": "meals", "book": "books", "books": "books",
+    "blanket": "blankets", "blankets": "blankets", "pair": "pairs", "pairs": "pairs",
+    "dozen": "dozen", "item": "items", "items": "items", "unit": "units", "units": "units",
+    "person": "people", "people": "people", "persons": "people", "members": "people", "member": "people",
+    "bottle": "bottles", "bottles": "bottles", "bag.": "bags"
+  },
+  "default_units": {"food": "portions", "clothes": "pieces", "books": "items", "essentials": "items", "ration": "packs", "qurbani": "shares", "other": "items"}
+}

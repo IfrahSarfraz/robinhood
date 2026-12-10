@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matching Results — Robin Hood</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#416B53',
+        'deep-forest': '#294C39',
+        'sage-green': '#78977B',
+        'soft-sage': '#B8CBB3',
+        'pale-sage': '#E7EDE1',
+        'warm-ivory': '#F7F6EF',
+        'soft-sand': '#EAE8DE',
+        'border': '#D8D6CA',
+        'charcoal': '#303A32',
+        'secondary-text': '#596559',
+        'white': '#FFFFFF',
+        'harvest-gold': '#D5AD69',
+        'soft-peach': '#E8C9A7',
+        'success-bg': '#DDE9DB',
+        'warning-bg': '#F3DFD9',
+        'light-primary': '#416B53',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E7EDE1',
+        'light-on-primary-container': '#294C39',
+        'light-secondary': '#78977B',
+        'light-on-secondary': '#1B1C18',
+        'light-secondary-container': '#EAE8DE',
+        'light-on-secondary-container': '#303A32',
+        'light-tertiary': '#D5AD69',
+        'light-on-tertiary': '#271900',
+        'light-surface': '#F7F6EF',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EAE8DE',
+        'light-surface-container-high': '#E7EDE1',
+        'light-on-surface': '#303A32',
+        'light-on-surface-variant': '#596559',
+        'light-outline': '#D8D6CA',
+        'light-outline-variant': '#B8CBB3',
+        'light-success': '#294C39',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#78591D',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#93000A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '66px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'progress-fill': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'progress-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-warm-ivory text-charcoal font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Desktop Sidebar (250px) — Exact Shell Parity -->
+  <aside class="hidden lg:flex lg:flex-col w-[250px] shrink-0 min-h-[1024px] bg-white border-r border-border justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="h-[76px] px-6 border-b border-border flex items-center gap-3">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-md bg-white border border-border p-1 flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA67qZ-Butzlwcm1rUwXMcaDgdY31JHz0dt8w6luj23diB5OvMhUoQvUaK9cI4VARtio9vTpIroJqfQsq__g8uUw1T75lRwsFxlmR0njmN_Mq_ZXB7QQDNOUmm-CpFRfW0I4i99plduzOWe_to4SbuhPa67pQwKTl0R7fGXaPH0v49EfAxsFBepcnjbQUKCIlUme1tf4zKtbC-UCqYxF2AMI5sfRCGOJH2LjXB9LeT2tw65CO8uK_LGQY" alt="Robin Hood logo" class="w-full h-full object-contain">
+          </span>
+          <span class="font-headline text-title-lg text-charcoal">Robin Hood</span>
+        </a>
+      </div>
+
+      <nav aria-label="Donor navigation" class="p-4 flex flex-col gap-1">
+        <a href="#overview" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-body-md text-secondary-text hover:bg-soft-sand hover:text-charcoal transition-colors">
+          <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Overview</span>
+        </a>
+        <a href="../create-donation/CreateDonation.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-body-md text-secondary-text hover:bg-soft-sand hover:text-charcoal transition-colors">
+          <i data-lucide="package-plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Make a Donation</span>
+        </a>
+        <a href="../matching-results/MatchingResults.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-pale-sage text-deep-forest font-medium text-body-md">
+          <i data-lucide="map-pinned" class="w-4 h-4 text-forest-green" aria-hidden="true"></i>
+          <span>Match Results</span>
+        </a>
+        <a href="../donor-donations/DonorDonations.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-body-md text-secondary-text hover:bg-soft-sand hover:text-charcoal transition-colors">
+          <i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i>
+          <span>My Donations</span>
+        </a>
+        <a href="../impact/CommunityImpact.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-body-md text-secondary-text hover:bg-soft-sand hover:text-charcoal transition-colors">
+          <i data-lucide="chart-no-axes-combined" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Community Impact</span>
+        </a>
+        <a href="../donor-dashboard/DonorDashboard.html#profile" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-body-md text-secondary-text hover:bg-soft-sand hover:text-charcoal transition-colors">
+          <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+          <span>My Profile</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-border">
+      <div class="p-3.5 rounded-md bg-pale-sage border border-soft-sage flex flex-col gap-1">
+        <span class="font-body text-label-md text-deep-forest font-semibold">Donor Portal</span>
+        <span class="font-body text-label-md text-secondary-text">Demo Mode • Islamabad</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Bar (76px) -->
+    <header class="h-[76px] bg-white border-b border-border px-6 lg:px-10 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-body text-label-md text-secondary-text">Donor</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-sage-green" aria-hidden="true"></i>
+        <span class="font-body text-title-md text-charcoal">Matching Results</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" aria-label="Notifications" class="w-11 h-11 rounded border border-border bg-white text-charcoal hover:bg-pale-sage inline-flex items-center justify-center">
+          <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+        <div class="flex items-center gap-2.5 pl-2">
+          <span class="w-9 h-9 rounded-full bg-forest-green text-white font-body text-label-md inline-flex items-center justify-center">AT</span>
+          <div class="hidden sm:flex flex-col">
+            <span class="font-body text-label-lg text-charcoal leading-tight">Amina Tariq</span>
+            <span class="font-body text-label-md text-secondary-text leading-tight">Verified Donor</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-6 lg:px-10 py-8">
+      <!-- Header & Little John Insight -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-charcoal mb-1">
+            We&#39;ve found your matches!
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-secondary-text">
+            Here are the organizations best suited for your donation.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-md bg-pale-sage border border-soft-sage text-deep-forest">
+          <i data-lucide="sparkles" class="w-4 h-4 text-forest-green shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-label-lg">Little John found three suitable organizations!</span>
+        </div>
+      </div>
+
+      <!-- Donation Summary Bar -->
+      <div class="bg-white rounded-lg border border-border p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <div class="flex items-center gap-2">
+            <i data-lucide="utensils" class="w-4 h-4 text-forest-green" aria-hidden="true"></i>
+            <span class="font-body text-title-md text-charcoal">Cooked food</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="package" class="w-4 h-4 text-forest-green" aria-hidden="true"></i>
+            <span class="font-body text-body-md text-charcoal tabular-nums">40 Servings</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4 text-forest-green" aria-hidden="true"></i>
+            <span class="font-body text-body-md text-charcoal">Before 11:00 PM</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-forest-green" aria-hidden="true"></i>
+            <span class="font-body text-body-md text-secondary-text">F-7 Markaz, Islamabad (Approx. zone)</span>
+          </div>
+        </div>
+        <a href="../create-donation/CreateDonation.html" class="font-body text-label-lg text-forest-green hover:text-deep-forest">Edit details</a>
+      </div>
+
+      <!-- 45% Map / 55% Ranked Charity Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Map Panel (45% -> 5 cols) -->
+        <section class="lg:col-span-5 bg-white rounded-lg border border-border p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-body text-title-md text-charcoal">Nearby Verified Charities</h2>
+            <span class="font-body text-label-md text-secondary-text">Exact address hidden until accepted</span>
+          </div>
+
+          <!-- Clean Interactive SVG Neighborhood Map -->
+          <div class="relative w-full h-[380px] rounded-md bg-pale-sage border border-soft-sage overflow-hidden">
+            <svg viewBox="0 0 400 380" class="w-full h-full" role="img" aria-label="Map of donor approximate zone and three nearby charities">
+              <!-- Subtle Street Grid -->
+              <path d="M0 90 H400 M0 190 H400 M0 290 H400 M95 0 V380 M200 0 V380 M305 0 V380" stroke="#D8D6CA" stroke-width="2" fill="none"></path>
+              <path d="M40 340 Q180 220 350 60" stroke="#B8CBB3" stroke-width="5" fill="none" stroke-linecap="round"></path>
+
+              <!-- Donor Approximate Zone -->
+              <circle cx="145" cy="210" r="46" fill="#416B53" fill-opacity="0.14" stroke="#416B53" stroke-dasharray="4 4" stroke-width="1.5"></circle>
+              <circle cx="145" cy="210" r="8" fill="#D5AD69" stroke="#FFFFFF" stroke-width="2"></circle>
+              <text x="145" y="236" text-anchor="middle" fill="#303A32" font-family="DM Sans" font-size="11" font-weight="600">Your Area (F-7)</text>
+
+              <!-- Curved Connection Arrow to #1 Match -->
+              <path d="M155 202 Q205 150 248 135" stroke="#416B53" stroke-width="2" stroke-dasharray="5 3" fill="none"></path>
+            </svg>
+
+            <!-- Interactive Marker Buttons -->
+            <button type="button" data-marker="1" class="marker-btn absolute top-[28%] left-[60%] -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full bg-deep-forest text-white font-body text-label-md shadow-sm flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>96% • 2.1 km</span>
+            </button>
+
+            <button type="button" data-marker="2" class="marker-btn absolute top-[68%] left-[72%] -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full bg-white text-charcoal border border-border font-body text-label-md shadow-sm flex items-center gap-1.5 hover:border-forest-green">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-forest-green" aria-hidden="true"></i>
+              <span>89% • 3.4 km</span>
+            </button>
+
+            <button type="button" data-marker="3" class="marker-btn absolute top-[22%] left-[24%] -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full bg-white text-charcoal border border-border font-body text-label-md shadow-sm flex items-center gap-1.5 hover:border-forest-green">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-forest-green" aria-hidden="true"></i>
+              <span>81% • 4.8 km</span>
+            </button>
+          </div>
+
+          <!-- Selected Marker Summary -->
+          <div id="mapDetailBox" class="p-3.5 rounded-md bg-warm-ivory border border-border flex items-center justify-between gap-3">
+            <div>
+              <p id="mapDetailTitle" class="font-body text-title-md text-charcoal">Community Care Centre</p>
+              <p id="mapDetailMeta" class="font-body text-body-md text-secondary-text">G-6/3, Islamabad • Capacity: 50 servings</p>
+            </div>
+            <span id="mapDetailScore" class="px-2.5 py-1 rounded-full bg-success-bg text-deep-forest font-body text-label-md tabular-nums">96% Match</span>
+          </div>
+
+          <!-- Collapsible Matching Transparency -->
+          <details class="rounded-md border border-border bg-warm-ivory/60 p-4">
+            <summary class="font-body text-title-md text-charcoal cursor-pointer flex items-center justify-between list-none">
+              <span>How did we calculate this match?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+            </summary>
+            <div class="mt-4 flex flex-col gap-3">
+              <p class="font-body text-body-md text-secondary-text">
+                Deterministic compatibility score (not a probability). Little John only explains why each organization fits.
+              </p>
+              <div class="flex flex-col gap-2">
+                <div>
+                  <div class="flex justify-between text-label-md mb-1"><span>Proximity</span><span class="tabular-nums font-medium">35%</span></div>
+                  <div class="h-2 rounded-full bg-soft-sand overflow-hidden"><div class="h-full bg-forest-green w-[35%]"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-label-md mb-1"><span>Category fit</span><span class="tabular-nums font-medium">25%</span></div>
+                  <div class="h-2 rounded-full bg-soft-sand overflow-hidden"><div class="h-full bg-forest-green w-[25%]"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-label-md mb-1"><span>Capacity</span><span class="tabular-nums font-medium">20%</span></div>
+                  <div class="h-2 rounded-full bg-soft-sand overflow-hidden"><div class="h-full bg-sage-green w-[20%]"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-label-md mb-1"><span>Urgency</span><span class="tabular-nums font-medium">20%</span></div>
+                  <div class="h-2 rounded-full bg-soft-sand overflow-hidden"><div class="h-full bg-harvest-gold w-[20%]"></div></div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Ranked Charity Cards (55% -> 7 cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-4">
+          <!-- Match #1 (Best Match) -->
+          <article class="bg-white rounded-lg border-2 border-forest-green p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-harvest-gold/30 text-charcoal font-body text-label-md font-semibold">Best Match</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-bg text-deep-forest font-body text-label-md">
+                    <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    Verified Organization
+                  </span>
+                </div>
+                <h3 class="font-body text-title-lg text-charcoal mt-1">Community Care Centre</h3>
+                <p class="font-body text-body-md text-secondary-text">2.1 km away • Accepts Cooked Food • Pickup available until 11:30 PM</p>
+              </div>
+              <div class="text-right">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-pale-sage text-deep-forest font-body text-title-md tabular-nums">96% Compatibility</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-md bg-pale-sage/60 border border-soft-sage">
+              <p class="font-body text-label-md text-deep-forest font-semibold mb-1">Why this match?</p>
+              <p class="font-body text-body-md text-charcoal">
+                This organization accepts cooked meals, has sufficient capacity and is within a suitable collection distance for your pickup deadline.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div class="flex items-center gap-6 text-body-md text-charcoal">
+                <span class="tabular-nums"><strong>Capacity:</strong> 50 servings</span>
+                <span class="tabular-nums"><strong>Distance:</strong> 2.1 km</span>
+              </div>
+              <button type="button" class="choose-btn min-h-[44px] px-5 py-2.5 rounded bg-forest-green text-white font-body text-label-lg hover:bg-deep-forest inline-flex items-center gap-2 transition-colors" data-charity="Community Care Centre">
+                <span>Choose This Charity</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Match #2 -->
+          <article class="bg-white rounded-lg border border-border p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <span class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 rounded-full bg-success-bg text-deep-forest font-body text-label-md">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  Verified Organization
+                </span>
+                <h3 class="font-body text-title-lg text-charcoal mt-1">Al-Khidmat Relief Kitchen</h3>
+                <p class="font-body text-body-md text-secondary-text">3.4 km away • Accepts Cooked &amp; Packaged Food • Open 24 hours</p>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-soft-sand text-charcoal font-body text-title-md tabular-nums">89% Compatibility</span>
+            </div>
+
+            <p class="font-body text-body-md text-secondary-text">
+              Strong capacity for large meal batches with dedicated night-shift volunteers ready for collection before 11 PM.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div class="flex items-center gap-6 text-body-md text-charcoal">
+                <span class="tabular-nums"><strong>Capacity:</strong> 80 servings</span>
+                <span class="tabular-nums"><strong>Distance:</strong> 3.4 km</span>
+              </div>
+              <button type="button" class="choose-btn min-h-[44px] px-5 py-2.5 rounded bg-white text-charcoal border border-border font-body text-label-lg hover:bg-pale-sage hover:border-forest-green inline-flex items-center gap-2 transition-colors" data-charity="Al-Khidmat Relief Kitchen">
+                <span>Choose This Charity</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Match #3 -->
+          <article class="bg-white rounded-lg border border-border p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <span class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 rounded-full bg-success-bg text-deep-forest font-body text-label-md">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  Verified Organization
+                </span>
+                <h3 class="font-body text-title-lg text-charcoal mt-1">Margalla Youth Shelter</h3>
+                <p class="font-body text-body-md text-secondary-text">4.8 km away • Accepts Cooked Food &amp; Essentials • Pickup until 11:00 PM</p>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-soft-sand text-charcoal font-body text-title-md tabular-nums">81% Compatibility</span>
+            </div>
+
+            <p class="font-body text-body-md text-secondary-text">
+              Fits your serving count and category, though slightly farther from your F-7 pickup zone.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div class="flex items-center gap-6 text-body-md text-charcoal">
+                <span class="tabular-nums"><strong>Capacity:</strong> 45 servings</span>
+                <span class="tabular-nums"><strong>Distance:</strong> 4.8 km</span>
+              </div>
+              <button type="button" class="choose-btn min-h-[44px] px-5 py-2.5 rounded bg-white text-charcoal border border-border font-body text-label-lg hover:bg-pale-sage hover:border-forest-green inline-flex items-center gap-2 transition-colors" data-charity="Margalla Youth Shelter">
+                <span>Choose This Charity</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Interactive Selection Confirmation Banner -->
+          <div id="selectionToast" class="hidden p-5 rounded-lg bg-deep-forest text-white flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <i data-lucide="check-circle" class="w-6 h-6 text-harvest-gold shrink-0" aria-hidden="true"></i>
+              <div>
+                <p class="font-body text-title-md text-white">Your donation has found a home!</p>
+                <p id="selectionText" class="font-body text-body-md text-pale-sage">Request sent to Community Care Centre.</p>
+              </div>
+            </div>
+            <a href="../charity-dashboard/CharityDashboard.html" class="px-4 py-2 rounded bg-harvest-gold text-charcoal font-body text-label-lg">
+              View Charity Portal
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const markers = {
+        1: { title: 'Community Care Centre', meta: 'G-6/3, Islamabad • Capacity: 50 servings', score: '96% Match' },
+        2: { title: 'Al-Khidmat Relief Kitchen', meta: 'Blue Area, Islamabad • Capacity: 80 servings', score: '89% Match' },
+        3: { title: 'Margalla Youth Shelter', meta: 'E-11, Islamabad • Capacity: 45 servings', score: '81% Match' }
+      };
+
+      document.querySelectorAll('.marker-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const info = markers[btn.dataset.marker];
+          document.getElementById('mapDetailTitle').textContent = info.title;
+          document.getElementById('mapDetailMeta').textContent = info.meta;
+          document.getElementById('mapDetailScore').textContent = info.score;
+        });
+      });
+
+      document.querySelectorAll('.choose-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const toast = document.getElementById('selectionToast');
+          document.getElementById('selectionText').textContent = `Donation request sent to ${btn.dataset.charity}. Status: Awaiting acceptance.`;
+          toast.classList.remove('hidden');
+          toast.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    });
+  </script>
+
+
+  <script src="/static/js/app.js"></script>
+</body></html>

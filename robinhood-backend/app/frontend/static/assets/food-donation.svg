@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Fresh food prepared for donation</title>
+  <rect width="800" height="600" rx="32" fill="#F7F6EF"/>
+  <circle cx="653" cy="123" r="56" fill="#E7EDE1"/>
+  <path d="M0 439c133-34 247-25 366 12 141 44 271 37 434-21v170H0z" fill="#EAE8DE"/>
+  <ellipse cx="400" cy="401" rx="272" ry="113" fill="#D8D6CA"/>
+  <ellipse cx="400" cy="380" rx="245" ry="97" fill="#FFFFFF"/>
+  <ellipse cx="400" cy="372" rx="213" ry="73" fill="#D5AD69"/>
+  <path d="M227 371c45-46 93-57 143-34 30 14 55 15 85 1 43-21 82-14 125 23-25 39-68 56-125 50-37-4-70-2-106 4-49 8-89-5-122-44" fill="#F0CF82"/>
+  <path d="M298 331c17-15 34-15 49 1-13 18-31 19-49-1m122-13c15-14 31-10 42 8-17 14-31 11-42-8m42 73c13-14 28-13 39 3-13 16-28 15-39-3m-127-6c12-12 25-10 33 4-12 13-25 12-33-4" fill="#416B53"/>
+  <path d="M249 220c2-42 23-72 60-83m-14 83c-22-29-24-57-5-82m282 97c9-38 32-59 69-62m-62 64c-14-31-9-56 14-75" fill="none" stroke="#78977B" stroke-width="10" stroke-linecap="round"/>
+  <path d="M246 238c26-20 50-20 71 0-22 23-45 23-71 0m315-6c24-22 49-21 72 2-23 23-47 22-72-2" fill="#416B53"/>
+  <circle cx="402" cy="370" r="9" fill="#C86D45"/>
+  <circle cx="356" cy="391" r="8" fill="#C86D45"/>
+  <circle cx="461" cy="347" r="8" fill="#C86D45"/>
+  <path d="M171 463c117 65 341 69 458 0" fill="none" stroke="#416B53" stroke-width="10" stroke-linecap="round" opacity=".34"/>
+</svg>

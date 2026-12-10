@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Volunteers organizing donated supplies</title>
+  <rect width="800" height="600" rx="32" fill="#F7F6EF"/>
+  <path d="M0 407c129-73 237-61 354-4 108 53 239 48 446-42v239H0z" fill="#E7EDE1"/>
+  <path d="M0 494c135-41 243-32 360 12 138 52 274 34 440-25v112H0z" fill="#B8CBB3"/>
+  <path d="M126 248c0-43 33-77 75-77s75 34 75 77v36H126z" fill="#D5AD69"/>
+  <circle cx="201" cy="151" r="40" fill="#A97452"/>
+  <path d="M161 151c3-37 22-57 53-57 28 0 46 20 48 52-17-7-35-17-51-30-13 16-28 27-50 35" fill="#303A32"/>
+  <path d="M157 285h91l26 145H133z" fill="#416B53"/>
+  <path d="M326 216c0-47 35-84 80-84s80 37 80 84v39H326z" fill="#78977B"/>
+  <circle cx="406" cy="115" r="43" fill="#D9A77D"/>
+  <path d="M364 116c3-39 23-61 56-61 30 0 49 21 51 56-18-8-37-18-54-32-14 17-30 30-53 37" fill="#294C39"/>
+  <path d="M359 255h96l27 158H333z" fill="#E8C9A7"/>
+  <path d="M532 249c0-42 32-76 74-76s74 34 74 76v36H532z" fill="#416B53"/>
+  <circle cx="606" cy="153" r="40" fill="#8C5D42"/>
+  <path d="M566 153c3-37 22-57 53-57 28 0 46 20 48 52-17-7-35-17-51-30-13 16-28 27-50 35" fill="#303A32"/>
+  <path d="M562 285h89l26 145H538z" fill="#D5AD69"/>
+  <path d="M249 343h112v99H249z" fill="#C98F55"/>
+  <path d="M249 343h112v24H249z" fill="#A96D3C"/>
+  <path d="M431 350h107v92H431z" fill="#FFFFFF" stroke="#D8D6CA" stroke-width="7"/>
+  <path d="M447 385h75m-75 22h58" stroke="#78977B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M365 467h71m-210 0h-70m372 0h70" stroke="#416B53" stroke-width="9" stroke-linecap="round" opacity=".35"/>
+</svg>
